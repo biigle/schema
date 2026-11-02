@@ -335,12 +335,12 @@
                                 </thead>
                                 <tbody>
                                 <tr>
-                                    <td>project_invitations_role_check</td>
-                                    <td>(((role &gt;= 1) AND (role &lt;= 4))) NOT VALID</td>
-                                </tr>
-                                <tr>
                                     <td>check_max_uses</td>
                                     <td>(((max_uses IS NULL) OR (current_uses &lt;= max_uses)))</td>
+                                </tr>
+                                <tr>
+                                    <td>project_invitations_role_check</td>
+                                    <td>(((role &gt;= 1) AND (role &lt;= 4))) NOT VALID</td>
                                 </tr>
                                 </tbody>
                             </table>
