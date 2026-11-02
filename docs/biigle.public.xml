@@ -311,8 +311,9 @@
          <index name="annotation_labels_label_id_index" unique="false">
             <column ascending="true" name="label_id"/>
          </index>
-         <index name="annotation_labels_user_id_index" unique="false">
+         <index name="image_annotation_labels_user_id_created_at_index" unique="false">
             <column ascending="true" name="user_id"/>
+            <column ascending="true" name="created_at"/>
          </index>
       </table>
       <table name="image_annotations" remarks="" schema="public" type="TABLE">
@@ -1115,8 +1116,9 @@
          <index name="video_annotation_labels_label_id_index" unique="false">
             <column ascending="true" name="label_id"/>
          </index>
-         <index name="video_annotation_labels_user_id_index" unique="false">
+         <index name="video_annotation_labels_user_id_created_at_index" unique="false">
             <column ascending="true" name="user_id"/>
+            <column ascending="true" name="created_at"/>
          </index>
          <index name="video_annotation_labels_video_annotation_id_index" unique="false">
             <column ascending="true" name="annotation_id"/>
@@ -1229,6 +1231,10 @@
          <primaryKey column="id" sequenceNumberInPK="1"/>
          <index name="transects_pkey" unique="true">
             <column ascending="true" name="id"/>
+         </index>
+         <index name="volumes_creator_id_created_at_index" unique="false">
+            <column ascending="true" name="creator_id"/>
+            <column ascending="true" name="created_at"/>
          </index>
          <checkConstraint constraint="(((media_type &gt;= 1) AND (media_type &lt;= 2))) NOT VALID" name="volumes_media_type_check"/>
       </table>
