@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>project_invitations - biigle Database</title>
+        <title>project_invitations - biigle.public</title>
         <!-- Tell the browser to be responsive to screen width -->
         <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
         <link rel="icon" type="image/png" sizes="16x16" href="../favicon.png">
@@ -46,7 +46,7 @@
                 <nav class="navbar navbar-static-top">
                     <div class="container">
                         <div class="navbar-header">
-                            <a href="../index.html" class="navbar-brand"><b>biigle</b> Database</a>
+                            <a href="../index.html" class="navbar-brand"><b>biigle</b></a><span class="navbar-brand" style="padding-left: 0">.public</span>
                             <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"><i class="fa fa-bars"></i></button>
                         </div>
 
@@ -87,7 +87,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="standard_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="standard_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead align='left'>
                                 <tr>
                                     <th>Column</th>
@@ -236,7 +242,8 @@
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
                                                 <td title="project_invitations.project_id references projects.id via project_invitations_project_id_foreign"><a href='projects.html'>projects</a><span class='relatedKey'>.id</span></td>
-                                                <td class="constraint detail">project_invitations_project_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">project_invitations_project_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                         </table>
                                     </td>
@@ -290,7 +297,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="indexes_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="indexes_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead>
                                 <tr>
                                     <th>Constraint Name</th>
@@ -326,7 +339,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="check_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="check_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead align='left'>
                                 <tr>
                                     <th>Constraint Name</th>
@@ -336,11 +355,11 @@
                                 <tbody>
                                 <tr>
                                     <td>check_max_uses</td>
-                                    <td>(((max_uses IS NULL) OR (current_uses &lt;= max_uses)))</td>
+                                    <td>(((max_uses IS NULL) OR (current_uses &lt;&#61; max_uses)))</td>
                                 </tr>
                                 <tr>
                                     <td>project_invitations_role_check</td>
-                                    <td>(((role &gt;= 1) AND (role &lt;= 4))) NOT VALID</td>
+                                    <td>(((role &gt;&#61; 1) AND (role &lt;&#61; 4))) NOT VALID</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -365,21 +384,21 @@
                                 <div class="tab-content no-padding">
                                     <div class="chart tab-pane active" id="oneDegreeImg-chart" style="position: relative; overflow-x:auto;">
                                         <map id="oneDegreeRelationshipsDiagram" name="oneDegreeRelationshipsDiagram">
-<area shape="rect" id="node1" href="project_invitations.html" target="_top" title="project_invitations" alt="" coords="207,5,571,368">
-<area shape="rect" id="node2" href="projects.html" target="_top" title="projects" alt="" coords="5,213,163,360">
+<area shape="rect" id="node1" href="project_invitations.html" target="_top" title="project_invitations" alt="" coords="205,5,587,372">
+<area shape="rect" id="node2" href="projects.html" target="_top" title="projects" alt="" coords="5,212,161,365">
 </map>
                                         <a name='diagram'><img id="oneDegreeImg" src="../diagrams/tables/project_invitations.1degree.png" usemap="#oneDegreeRelationshipsDiagram" class="diagram" border="0" align="left"></a>
                                     </div>
                                     <div class="chart tab-pane " id="twodegreesDegreeImg-chart" style="position: relative; overflow-x:auto;">
                                         <map id="twoDegreesRelationshipsDiagram" name="twoDegreesRelationshipsDiagram">
-<area shape="rect" id="node1" href="label_tree_authorized_project.html" target="_top" title="label_tree_authorized_project" alt="" coords="402,111,733,199">
-<area shape="rect" id="node2" href="projects.html" target="_top" title="projects" alt="" coords="184,372,341,519">
-<area shape="rect" id="node5" href="users.html" target="_top" title="users" alt="" coords="5,404,140,492">
-<area shape="rect" id="node3" href="label_tree_project.html" target="_top" title="label_tree_project" alt="" coords="449,216,685,304">
-<area shape="rect" id="node4" href="pending_volumes.html" target="_top" title="pending_volumes" alt="" coords="452,5,683,93">
-<area shape="rect" id="node6" href="project_invitations.html" target="_top" title="project_invitations" alt="" coords="385,321,749,684">
-<area shape="rect" id="node7" href="project_user.html" target="_top" title="project_user" alt="" coords="472,807,663,895">
-<area shape="rect" id="node8" href="project_volume.html" target="_top" title="project_volume" alt="" coords="460,701,675,789">
+<area shape="rect" id="node1" href="label_tree_authorized_project.html" target="_top" title="label_tree_authorized_project" alt="" coords="397,117,746,211">
+<area shape="rect" id="node2" href="projects.html" target="_top" title="projects" alt="" coords="181,432,337,585">
+<area shape="rect" id="node5" href="users.html" target="_top" title="users" alt="" coords="5,463,137,557">
+<area shape="rect" id="node3" href="label_tree_project.html" target="_top" title="label_tree_project" alt="" coords="450,229,694,323">
+<area shape="rect" id="node4" href="pending_volumes.html" target="_top" title="pending_volumes" alt="" coords="452,5,692,99">
+<area shape="rect" id="node6" href="project_invitations.html" target="_top" title="project_invitations" alt="" coords="381,341,763,708">
+<area shape="rect" id="node7" href="project_user.html" target="_top" title="project_user" alt="" coords="475,837,669,931">
+<area shape="rect" id="node8" href="project_volume.html" target="_top" title="project_volume" alt="" coords="461,725,682,819">
 </map>
                                         <a name='diagram'><img id="twodegreesDegreeImg" src="../diagrams/tables/project_invitations.2degrees.png" usemap="#twoDegreesRelationshipsDiagram" class="diagram" border="0" align="left"></a>
                                     </div>
@@ -401,7 +420,7 @@
                         <a href="https://github.com/schemaspy/schemaspy" title="GitHub for SchemaSpy"><i class="fa fa-github-square fa-2x"></i></a>
                         <a href="http://stackoverflow.com/questions/tagged/schemaspy" title="StackOverflow for SchemaSpy"><i class="fa fa-stack-overflow fa-2x"></i></a>
                     </div>
-                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.1.0</a></strong>
+                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.2.4</a></strong>
                 </div>
                 <!-- /.container -->
             </footer>

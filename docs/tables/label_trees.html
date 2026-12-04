@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>label_trees - biigle Database</title>
+        <title>label_trees - biigle.public</title>
         <!-- Tell the browser to be responsive to screen width -->
         <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
         <link rel="icon" type="image/png" sizes="16x16" href="../favicon.png">
@@ -46,7 +46,7 @@
                 <nav class="navbar navbar-static-top">
                     <div class="container">
                         <div class="navbar-header">
-                            <a href="../index.html" class="navbar-brand"><b>biigle</b> Database</a>
+                            <a href="../index.html" class="navbar-brand"><b>biigle</b></a><span class="navbar-brand" style="padding-left: 0">.public</span>
                             <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"><i class="fa fa-bars"></i></button>
                         </div>
 
@@ -87,7 +87,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="standard_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="standard_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead align='left'>
                                 <tr>
                                     <th>Column</th>
@@ -113,31 +119,38 @@
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
                                                 <td title="image_annotation_label_feature_vectors.label_tree_id references label_trees.id via image_annotation_label_feature_vectors_label_tree_id_foreign"><a href='image_annotation_label_feature_vectors.html'>image_annotation_label_feature_vectors</a><span class='relatedKey'>.label_tree_id</span></td>
-                                                <td class="constraint detail">image_annotation_label_feature_vectors_label_tree_id_foreign<span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
+                                                <td class="constraint detail">image_annotation_label_feature_vectors_label_tree_id_foreign</td>
+                                                <td class="constraint detail"><span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="label_tree_authorized_project.label_tree_id references label_trees.id via label_tree_authorized_project_label_tree_id_foreign"><a href='label_tree_authorized_project.html'>label_tree_authorized_project</a><span class='relatedKey'>.label_tree_id</span></td>
-                                                <td class="constraint detail">label_tree_authorized_project_label_tree_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">label_tree_authorized_project_label_tree_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="label_tree_project.label_tree_id references label_trees.id via label_tree_project_label_tree_id_foreign"><a href='label_tree_project.html'>label_tree_project</a><span class='relatedKey'>.label_tree_id</span></td>
-                                                <td class="constraint detail">label_tree_project_label_tree_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">label_tree_project_label_tree_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="label_tree_user.label_tree_id references label_trees.id via label_tree_user_label_tree_id_foreign"><a href='label_tree_user.html'>label_tree_user</a><span class='relatedKey'>.label_tree_id</span></td>
-                                                <td class="constraint detail">label_tree_user_label_tree_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">label_tree_user_label_tree_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="label_tree_versions.label_tree_id references label_trees.id via label_tree_versions_label_tree_id_foreign"><a href='label_tree_versions.html'>label_tree_versions</a><span class='relatedKey'>.label_tree_id</span></td>
-                                                <td class="constraint detail">label_tree_versions_label_tree_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">label_tree_versions_label_tree_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="labels.label_tree_id references label_trees.id via labels_label_tree_id_foreign"><a href='labels.html'>labels</a><span class='relatedKey'>.label_tree_id</span></td>
-                                                <td class="constraint detail">labels_label_tree_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">labels_label_tree_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="video_annotation_label_feature_vectors.label_tree_id references label_trees.id via video_annotation_label_feature_vectors_label_tree_id_foreign"><a href='video_annotation_label_feature_vectors.html'>video_annotation_label_feature_vectors</a><span class='relatedKey'>.label_tree_id</span></td>
-                                                <td class="constraint detail">video_annotation_label_feature_vectors_label_tree_id_foreign<span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
+                                                <td class="constraint detail">video_annotation_label_feature_vectors_label_tree_id_foreign</td>
+                                                <td class="constraint detail"><span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
                                             </tr>
                                         </table>
                                     </td>
@@ -264,7 +277,8 @@
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
                                                 <td title="label_trees.version_id references label_tree_versions.id via label_trees_version_id_foreign"><a href='label_tree_versions.html'>label_tree_versions</a><span class='relatedKey'>.id</span></td>
-                                                <td class="constraint detail">label_trees_version_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">label_trees_version_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                         </table>
                                     </td>
@@ -284,7 +298,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="indexes_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="indexes_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead>
                                 <tr>
                                     <th>Constraint Name</th>
@@ -326,7 +346,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="check_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="check_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead align='left'>
                                 <tr>
                                     <th>Constraint Name</th>
@@ -336,7 +362,7 @@
                                 <tbody>
                                 <tr>
                                     <td>label_trees_visibility_check</td>
-                                    <td>(((visibility &gt;= 1) AND (visibility &lt;= 2))) NOT VALID</td>
+                                    <td>(((visibility &gt;&#61; 1) AND (visibility &lt;&#61; 2))) NOT VALID</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -361,37 +387,37 @@
                                 <div class="tab-content no-padding">
                                     <div class="chart tab-pane active" id="oneDegreeImg-chart" style="position: relative; overflow-x:auto;">
                                         <map id="oneDegreeRelationshipsDiagram" name="oneDegreeRelationshipsDiagram">
-<area shape="rect" id="node1" href="image_annotation_label_feature_vectors.html" target="_top" title="image_annotation_label_feature_vectors" alt="" coords="1023,5,1442,240">
-<area shape="rect" id="node2" href="labels.html" target="_top" title="labels" alt="" coords="721,116,906,380">
-<area shape="rect" id="node3" href="label_trees.html" target="_top" title="label_trees" alt="" coords="307,465,604,769">
-<area shape="rect" id="node7" href="label_tree_versions.html" target="_top" title="label_tree_versions" alt="" coords="15,541,263,717">
-<area shape="rect" id="node4" href="label_tree_authorized_project.html" target="_top" title="label_tree_authorized_project" alt="" coords="648,397,979,520">
-<area shape="rect" id="node5" href="label_tree_project.html" target="_top" title="label_tree_project" alt="" coords="696,537,932,660">
-<area shape="rect" id="node6" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="706,677,921,824">
-<area shape="rect" id="node8" href="video_annotation_label_feature_vectors.html" target="_top" title="video_annotation_label_feature_vectors" alt="" coords="1025,512,1440,747">
+<area shape="rect" id="node1" href="image_annotation_label_feature_vectors.html" target="_top" title="image_annotation_label_feature_vectors" alt="" coords="1051,5,1498,246">
+<area shape="rect" id="node2" href="labels.html" target="_top" title="labels" alt="" coords="740,117,925,387">
+<area shape="rect" id="node3" href="label_trees.html" target="_top" title="label_trees" alt="" coords="317,474,614,782">
+<area shape="rect" id="node7" href="label_tree_versions.html" target="_top" title="label_tree_versions" alt="" coords="16,551,273,733">
+<area shape="rect" id="node4" href="label_tree_authorized_project.html" target="_top" title="label_tree_authorized_project" alt="" coords="658,405,1007,532">
+<area shape="rect" id="node5" href="label_tree_project.html" target="_top" title="label_tree_project" alt="" coords="711,549,955,676">
+<area shape="rect" id="node6" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="723,693,943,846">
+<area shape="rect" id="node8" href="video_annotation_label_feature_vectors.html" target="_top" title="video_annotation_label_feature_vectors" alt="" coords="1055,525,1494,766">
 </map>
                                         <a name='diagram'><img id="oneDegreeImg" src="../diagrams/tables/label_trees.1degree.png" usemap="#oneDegreeRelationshipsDiagram" class="diagram" border="0" align="left"></a>
                                     </div>
                                     <div class="chart tab-pane " id="twodegreesDegreeImg-chart" style="position: relative; overflow-x:auto;">
                                         <map id="twoDegreesRelationshipsDiagram" name="twoDegreesRelationshipsDiagram">
-<area shape="rect" id="node1" href="image_annotation_label_feature_vectors.html" target="_top" title="image_annotation_label_feature_vectors" alt="" coords="1304,177,1723,412">
-<area shape="rect" id="node2" href="image_annotations.html" target="_top" title="image_annotations" alt="" coords="648,69,894,157">
-<area shape="rect" id="node3" href="image_annotation_labels.html" target="_top" title="image_annotation_labels" alt="" coords="953,175,1245,263">
-<area shape="rect" id="node4" href="labels.html" target="_top" title="labels" alt="" coords="678,277,864,541">
-<area shape="rect" id="node5" href="label_trees.html" target="_top" title="label_trees" alt="" coords="307,807,604,1111">
-<area shape="rect" id="node6" href="users.html" target="_top" title="users" alt="" coords="704,561,838,649">
-<area shape="rect" id="node13" href="label_sources.html" target="_top" title="label_sources" alt="" coords="355,397,556,485">
-<area shape="rect" id="node12" href="label_tree_versions.html" target="_top" title="label_tree_versions" alt="" coords="15,883,263,1059">
-<area shape="rect" id="node7" href="image_labels.html" target="_top" title="image_labels" alt="" coords="1001,457,1197,545">
-<area shape="rect" id="node8" href="label_tree_authorized_project.html" target="_top" title="label_tree_authorized_project" alt="" coords="1348,1056,1679,1179">
-<area shape="rect" id="node9" href="projects.html" target="_top" title="projects" alt="" coords="1020,992,1178,1080">
-<area shape="rect" id="node10" href="label_tree_project.html" target="_top" title="label_tree_project" alt="" coords="1396,916,1632,1039">
-<area shape="rect" id="node11" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="992,668,1206,815">
-<area shape="rect" id="node14" href="maia_annotation_candidates.html" target="_top" title="maia_annotation_candidates" alt="" coords="938,69,1260,157">
-<area shape="rect" id="node15" href="video_annotation_label_feature_vectors.html" target="_top" title="video_annotation_label_feature_vectors" alt="" coords="1306,612,1721,847">
-<area shape="rect" id="node16" href="video_annotations.html" target="_top" title="video_annotations" alt="" coords="651,815,891,903">
-<area shape="rect" id="node17" href="video_annotation_labels.html" target="_top" title="video_annotation_labels" alt="" coords="956,563,1242,651">
-<area shape="rect" id="node18" href="video_labels.html" target="_top" title="video_labels" alt="" coords="1004,352,1194,440">
+<area shape="rect" id="node1" href="image_annotation_label_feature_vectors.html" target="_top" title="image_annotation_label_feature_vectors" alt="" coords="1340,147,1787,241">
+<area shape="rect" id="node2" href="image_annotations.html" target="_top" title="image_annotations" alt="" coords="658,126,913,220">
+<area shape="rect" id="node3" href="image_annotation_labels.html" target="_top" title="image_annotation_labels" alt="" coords="973,238,1280,332">
+<area shape="rect" id="node4" href="labels.html" target="_top" title="labels" alt="" coords="717,416,854,510">
+<area shape="rect" id="node5" href="label_trees.html" target="_top" title="label_trees" alt="" coords="317,876,614,1184">
+<area shape="rect" id="node6" href="users.html" target="_top" title="users" alt="" coords="720,539,851,633">
+<area shape="rect" id="node13" href="label_sources.html" target="_top" title="label_sources" alt="" coords="363,414,568,508">
+<area shape="rect" id="node12" href="label_tree_versions.html" target="_top" title="label_tree_versions" alt="" coords="16,952,273,1134">
+<area shape="rect" id="node7" href="image_labels.html" target="_top" title="image_labels" alt="" coords="1027,532,1226,626">
+<area shape="rect" id="node8" href="label_tree_authorized_project.html" target="_top" title="label_tree_authorized_project" alt="" coords="1389,956,1738,1083">
+<area shape="rect" id="node9" href="projects.html" target="_top" title="projects" alt="" coords="1049,1034,1204,1128">
+<area shape="rect" id="node10" href="label_tree_project.html" target="_top" title="label_tree_project" alt="" coords="1442,1101,1685,1228">
+<area shape="rect" id="node11" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="1017,756,1236,909">
+<area shape="rect" id="node14" href="maia_annotation_candidates.html" target="_top" title="maia_annotation_candidates" alt="" coords="957,126,1296,220">
+<area shape="rect" id="node15" href="video_annotation_label_feature_vectors.html" target="_top" title="video_annotation_label_feature_vectors" alt="" coords="1344,746,1783,840">
+<area shape="rect" id="node16" href="video_annotations.html" target="_top" title="video_annotations" alt="" coords="662,671,909,765">
+<area shape="rect" id="node17" href="video_annotation_labels.html" target="_top" title="video_annotation_labels" alt="" coords="976,644,1277,738">
+<area shape="rect" id="node18" href="video_labels.html" target="_top" title="video_labels" alt="" coords="1029,420,1224,514">
 </map>
                                         <a name='diagram'><img id="twodegreesDegreeImg" src="../diagrams/tables/label_trees.2degrees.png" usemap="#twoDegreesRelationshipsDiagram" class="diagram" border="0" align="left"></a>
                                     </div>
@@ -413,7 +439,7 @@
                         <a href="https://github.com/schemaspy/schemaspy" title="GitHub for SchemaSpy"><i class="fa fa-github-square fa-2x"></i></a>
                         <a href="http://stackoverflow.com/questions/tagged/schemaspy" title="StackOverflow for SchemaSpy"><i class="fa fa-stack-overflow fa-2x"></i></a>
                     </div>
-                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.1.0</a></strong>
+                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.2.4</a></strong>
                 </div>
                 <!-- /.container -->
             </footer>

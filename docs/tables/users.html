@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>users - biigle Database</title>
+        <title>users - biigle.public</title>
         <!-- Tell the browser to be responsive to screen width -->
         <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
         <link rel="icon" type="image/png" sizes="16x16" href="../favicon.png">
@@ -46,7 +46,7 @@
                 <nav class="navbar navbar-static-top">
                     <div class="container">
                         <div class="navbar-header">
-                            <a href="../index.html" class="navbar-brand"><b>biigle</b> Database</a>
+                            <a href="../index.html" class="navbar-brand"><b>biigle</b></a><span class="navbar-brand" style="padding-left: 0">.public</span>
                             <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"><i class="fa fa-bars"></i></button>
                         </div>
 
@@ -87,7 +87,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="standard_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="standard_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead align='left'>
                                 <tr>
                                     <th>Column</th>
@@ -113,87 +119,108 @@
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
                                                 <td title="annotation_assistance_requests.receiver_id references users.id via annotation_assistance_requests_receiver_id_foreign"><a href='annotation_assistance_requests.html'>annotation_assistance_requests</a><span class='relatedKey'>.receiver_id</span></td>
-                                                <td class="constraint detail">annotation_assistance_requests_receiver_id_foreign<span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
+                                                <td class="constraint detail">annotation_assistance_requests_receiver_id_foreign</td>
+                                                <td class="constraint detail"><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="annotation_assistance_requests.user_id references users.id via annotation_assistance_requests_user_id_foreign"><a href='annotation_assistance_requests.html'>annotation_assistance_requests</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">annotation_assistance_requests_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">annotation_assistance_requests_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="annotation_session_user.user_id references users.id via annotation_session_user_user_id_foreign"><a href='annotation_session_user.html'>annotation_session_user</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">annotation_session_user_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">annotation_session_user_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="api_tokens.owner_id references users.id via api_tokens_owner_id_foreign"><a href='api_tokens.html'>api_tokens</a><span class='relatedKey'>.owner_id</span></td>
-                                                <td class="constraint detail">api_tokens_owner_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">api_tokens_owner_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="federated_search_model_user.user_id references users.id via federated_search_model_user_user_id_foreign"><a href='federated_search_model_user.html'>federated_search_model_user</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">federated_search_model_user_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">federated_search_model_user_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="helmholtz_ids.user_id references users.id via helmholtz_ids_user_id_foreign"><a href='helmholtz_ids.html'>helmholtz_ids</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">helmholtz_ids_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">helmholtz_ids_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="image_annotation_labels.user_id references users.id via annotation_labels_user_id_foreign"><a href='image_annotation_labels.html'>image_annotation_labels</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">annotation_labels_user_id_foreign<span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
+                                                <td class="constraint detail">annotation_labels_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="image_labels.user_id references users.id via image_labels_user_id_foreign"><a href='image_labels.html'>image_labels</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">image_labels_user_id_foreign<span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
+                                                <td class="constraint detail">image_labels_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="label_tree_user.user_id references users.id via label_tree_user_user_id_foreign"><a href='label_tree_user.html'>label_tree_user</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">label_tree_user_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">label_tree_user_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="lslogin_ids.user_id references users.id via lslogin_ids_user_id_foreign"><a href='lslogin_ids.html'>lslogin_ids</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">lslogin_ids_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">lslogin_ids_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="maia_jobs.user_id references users.id via maia_jobs_user_id_foreign"><a href='maia_jobs.html'>maia_jobs</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">maia_jobs_user_id_foreign<span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
+                                                <td class="constraint detail">maia_jobs_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="nfdi_login_ids.user_id references users.id via nfdi_login_ids_user_id_foreign"><a href='nfdi_login_ids.html'>nfdi_login_ids</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">nfdi_login_ids_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">nfdi_login_ids_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="pending_volumes.user_id references users.id via pending_volumes_user_id_foreign"><a href='pending_volumes.html'>pending_volumes</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">pending_volumes_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">pending_volumes_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="project_user.user_id references users.id via project_user_user_id_foreign"><a href='project_user.html'>project_user</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">project_user_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">project_user_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="projects.creator_id references users.id via projects_creator_id_foreign"><a href='projects.html'>projects</a><span class='relatedKey'>.creator_id</span></td>
-                                                <td class="constraint detail">projects_creator_id_foreign<span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
+                                                <td class="constraint detail">projects_creator_id_foreign</td>
+                                                <td class="constraint detail"><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="reports.user_id references users.id via reports_user_id_foreign"><a href='reports.html'>reports</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">reports_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">reports_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="storage_requests.user_id references users.id via storage_requests_user_id_foreign"><a href='storage_requests.html'>storage_requests</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">storage_requests_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">storage_requests_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="user_disks.user_id references users.id via user_disks_user_id_foreign"><a href='user_disks.html'>user_disks</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">user_disks_user_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">user_disks_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="video_annotation_labels.user_id references users.id via video_annotation_labels_user_id_foreign"><a href='video_annotation_labels.html'>video_annotation_labels</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">video_annotation_labels_user_id_foreign<span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
+                                                <td class="constraint detail">video_annotation_labels_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="video_labels.user_id references users.id via video_labels_user_id_foreign"><a href='video_labels.html'>video_labels</a><span class='relatedKey'>.user_id</span></td>
-                                                <td class="constraint detail">video_labels_user_id_foreign<span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
+                                                <td class="constraint detail">video_labels_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
                                             </tr>
                                             <tr>
                                                 <td title="volumes.creator_id references users.id via transects_creator_id_foreign"><a href='volumes.html'>volumes</a><span class='relatedKey'>.creator_id</span></td>
-                                                <td class="constraint detail">transects_creator_id_foreign<span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
+                                                <td class="constraint detail">transects_creator_id_foreign</td>
+                                                <td class="constraint detail"><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
                                             </tr>
                                         </table>
                                     </td>
@@ -421,7 +448,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="indexes_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="indexes_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead>
                                 <tr>
                                     <th>Constraint Name</th>
@@ -469,7 +502,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="check_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="check_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead align='left'>
                                 <tr>
                                     <th>Constraint Name</th>
@@ -479,7 +518,7 @@
                                 <tbody>
                                 <tr>
                                     <td>users_role_check</td>
-                                    <td>(((role &gt;= 1) AND (role &lt;= 4))) NOT VALID</td>
+                                    <td>(((role &gt;&#61; 1) AND (role &lt;&#61; 4))) NOT VALID</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -504,73 +543,73 @@
                                 <div class="tab-content no-padding">
                                     <div class="chart tab-pane active" id="oneDegreeImg-chart" style="position: relative; overflow-x:auto;">
                                         <map id="oneDegreeRelationshipsDiagram" name="oneDegreeRelationshipsDiagram">
-<area shape="rect" id="node1" href="annotation_assistance_requests.html" target="_top" title="annotation_assistance_requests" alt="" coords="397,5,751,240">
-<area shape="rect" id="node2" href="users.html" target="_top" title="users" alt="" coords="5,1625,353,2076">
-<area shape="rect" id="node3" href="annotation_session_user.html" target="_top" title="annotation_session_user" alt="" coords="429,257,719,380">
-<area shape="rect" id="node4" href="api_tokens.html" target="_top" title="api_tokens" alt="" coords="485,397,663,544">
-<area shape="rect" id="node5" href="federated_search_model_user.html" target="_top" title="federated_search_model_user" alt="" coords="408,561,740,684">
-<area shape="rect" id="node6" href="helmholtz_ids.html" target="_top" title="helmholtz_ids" alt="" coords="473,701,675,848">
-<area shape="rect" id="node7" href="image_annotation_labels.html" target="_top" title="image_annotation_labels" alt="" coords="428,865,720,1100">
-<area shape="rect" id="node8" href="image_labels.html" target="_top" title="image_labels" alt="" coords="476,1117,672,1323">
-<area shape="rect" id="node9" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="467,1340,681,1487">
-<area shape="rect" id="node10" href="lslogin_ids.html" target="_top" title="lslogin_ids" alt="" coords="487,1504,661,1651">
-<area shape="rect" id="node11" href="maia_jobs.html" target="_top" title="maia_jobs" alt="" coords="837,1623,1007,1799">
-<area shape="rect" id="node12" href="volumes.html" target="_top" title="volumes" alt="" coords="463,1704,685,1880">
-<area shape="rect" id="node13" href="nfdi_login_ids.html" target="_top" title="nfdi_login_ids" alt="" coords="475,1897,673,2044">
-<area shape="rect" id="node14" href="pending_volumes.html" target="_top" title="pending_volumes" alt="" coords="795,1992,1049,2197">
-<area shape="rect" id="node15" href="projects.html" target="_top" title="projects" alt="" coords="495,2097,653,2244">
-<area shape="rect" id="node16" href="project_user.html" target="_top" title="project_user" alt="" coords="827,2217,1017,2364">
-<area shape="rect" id="node17" href="reports.html" target="_top" title="reports" alt="" coords="491,2297,657,2503">
-<area shape="rect" id="node18" href="storage_requests.html" target="_top" title="storage_requests" alt="" coords="458,2520,690,2696">
-<area shape="rect" id="node19" href="user_disks.html" target="_top" title="user_disks" alt="" coords="486,2713,662,2919">
-<area shape="rect" id="node20" href="video_annotation_labels.html" target="_top" title="video_annotation_labels" alt="" coords="431,2936,717,3171">
-<area shape="rect" id="node21" href="video_labels.html" target="_top" title="video_labels" alt="" coords="479,3188,669,3393">
+<area shape="rect" id="node1" href="annotation_assistance_requests.html" target="_top" title="annotation_assistance_requests" alt="" coords="397,5,769,246">
+<area shape="rect" id="node2" href="users.html" target="_top" title="users" alt="" coords="5,1677,353,2132">
+<area shape="rect" id="node3" href="annotation_session_user.html" target="_top" title="annotation_session_user" alt="" coords="430,264,735,390">
+<area shape="rect" id="node4" href="api_tokens.html" target="_top" title="api_tokens" alt="" coords="493,408,673,561">
+<area shape="rect" id="node5" href="federated_search_model_user.html" target="_top" title="federated_search_model_user" alt="" coords="408,578,758,705">
+<area shape="rect" id="node6" href="helmholtz_ids.html" target="_top" title="helmholtz_ids" alt="" coords="480,723,686,875">
+<area shape="rect" id="node7" href="image_annotation_labels.html" target="_top" title="image_annotation_labels" alt="" coords="430,893,736,1134">
+<area shape="rect" id="node8" href="image_labels.html" target="_top" title="image_labels" alt="" coords="483,1152,683,1363">
+<area shape="rect" id="node9" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="473,1381,693,1534">
+<area shape="rect" id="node10" href="lslogin_ids.html" target="_top" title="lslogin_ids" alt="" coords="494,1552,671,1705">
+<area shape="rect" id="node11" href="maia_jobs.html" target="_top" title="maia_jobs" alt="" coords="854,1675,1026,1857">
+<area shape="rect" id="node12" href="volumes.html" target="_top" title="volumes" alt="" coords="472,1757,694,1969">
+<area shape="rect" id="node13" href="nfdi_login_ids.html" target="_top" title="nfdi_login_ids" alt="" coords="480,1987,685,2139">
+<area shape="rect" id="node14" href="pending_volumes.html" target="_top" title="pending_volumes" alt="" coords="813,2084,1067,2295">
+<area shape="rect" id="node15" href="projects.html" target="_top" title="projects" alt="" coords="505,2192,661,2345">
+<area shape="rect" id="node16" href="project_user.html" target="_top" title="project_user" alt="" coords="843,2316,1037,2469">
+<area shape="rect" id="node17" href="reports.html" target="_top" title="reports" alt="" coords="500,2397,666,2609">
+<area shape="rect" id="node18" href="storage_requests.html" target="_top" title="storage_requests" alt="" coords="463,2627,703,2809">
+<area shape="rect" id="node19" href="user_disks.html" target="_top" title="user_disks" alt="" coords="494,2827,671,3038">
+<area shape="rect" id="node20" href="video_annotation_labels.html" target="_top" title="video_annotation_labels" alt="" coords="432,3056,733,3297">
+<area shape="rect" id="node21" href="video_labels.html" target="_top" title="video_labels" alt="" coords="486,3315,680,3526">
 </map>
                                         <a name='diagram'><img id="oneDegreeImg" src="../diagrams/tables/users.1degree.png" usemap="#oneDegreeRelationshipsDiagram" class="diagram" border="0" align="left"></a>
                                     </div>
                                     <div class="chart tab-pane " id="twodegreesDegreeImg-chart" style="position: relative; overflow-x:auto;">
                                         <map id="twoDegreesRelationshipsDiagram" name="twoDegreesRelationshipsDiagram">
-<area shape="rect" id="node1" href="annotation_assistance_requests.html" target="_top" title="annotation_assistance_requests" alt="" coords="1643,188,1996,423">
-<area shape="rect" id="node2" href="image_annotations.html" target="_top" title="image_annotations" alt="" coords="1251,769,1496,857">
-<area shape="rect" id="node3" href="users.html" target="_top" title="users" alt="" coords="5,1213,353,1664">
-<area shape="rect" id="node16" href="images.html" target="_top" title="images" alt="" coords="864,769,1013,857">
-<area shape="rect" id="node4" href="annotation_session_user.html" target="_top" title="annotation_session_user" alt="" coords="1228,1097,1519,1220">
-<area shape="rect" id="node5" href="annotation_sessions.html" target="_top" title="annotation_sessions" alt="" coords="810,1033,1067,1121">
-<area shape="rect" id="node6" href="volumes.html" target="_top" title="volumes" alt="" coords="453,1328,674,1504">
-<area shape="rect" id="node7" href="api_tokens.html" target="_top" title="api_tokens" alt="" coords="475,2165,652,2312">
-<area shape="rect" id="node8" href="color_sort_sequences.html" target="_top" title="color_sort_sequences" alt="" coords="806,1175,1071,1263">
-<area shape="rect" id="node9" href="federated_search_model_user.html" target="_top" title="federated_search_model_user" alt="" coords="397,5,729,128">
-<area shape="rect" id="node10" href="federated_search_models.html" target="_top" title="federated_search_models" alt="" coords="30,8,329,96">
-<area shape="rect" id="node11" href="helmholtz_ids.html" target="_top" title="helmholtz_ids" alt="" coords="462,2329,665,2476">
-<area shape="rect" id="node12" href="image_annotation_label_feature_vectors.html" target="_top" title="image_annotation_label_feature_vectors" alt="" coords="2040,1497,2459,1585">
-<area shape="rect" id="node13" href="image_annotation_labels.html" target="_top" title="image_annotation_labels" alt="" coords="1673,1279,1965,1513">
-<area shape="rect" id="node14" href="labels.html" target="_top" title="labels" alt="" coords="869,2088,1008,2176">
-<area shape="rect" id="node15" href="label_trees.html" target="_top" title="label_trees" alt="" coords="473,2024,653,2112">
-<area shape="rect" id="node17" href="image_labels.html" target="_top" title="image_labels" alt="" coords="1275,875,1471,1080">
-<area shape="rect" id="node18" href="label_tree_authorized_project.html" target="_top" title="label_tree_authorized_project" alt="" coords="773,1877,1104,1965">
-<area shape="rect" id="node19" href="projects.html" target="_top" title="projects" alt="" coords="485,1637,642,1784">
-<area shape="rect" id="node20" href="label_tree_project.html" target="_top" title="label_tree_project" alt="" coords="821,1983,1057,2071">
-<area shape="rect" id="node21" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="831,2371,1046,2517">
-<area shape="rect" id="node22" href="lslogin_ids.html" target="_top" title="lslogin_ids" alt="" coords="476,181,651,328">
-<area shape="rect" id="node23" href="maia_annotation_candidate_feature_vectors.html" target="_top" title="maia_annotation_candidate_feature_vectors" alt="" coords="1148,417,1599,505">
-<area shape="rect" id="node24" href="maia_jobs.html" target="_top" title="maia_jobs" alt="" coords="853,520,1024,696">
-<area shape="rect" id="node25" href="maia_annotation_candidates.html" target="_top" title="maia_annotation_candidates" alt="" coords="1658,699,1981,787">
-<area shape="rect" id="node26" href="maia_training_proposal_feature_vectors.html" target="_top" title="maia_training_proposal_feature_vectors" alt="" coords="1166,523,1581,611">
-<area shape="rect" id="node27" href="maia_training_proposals.html" target="_top" title="maia_training_proposals" alt="" coords="1229,628,1517,716">
-<area shape="rect" id="node28" href="nfdi_login_ids.html" target="_top" title="nfdi_login_ids" alt="" coords="464,417,663,564">
-<area shape="rect" id="node29" href="pending_volumes.html" target="_top" title="pending_volumes" alt="" coords="811,1280,1066,1485">
-<area shape="rect" id="node30" href="project_invitations.html" target="_top" title="project_invitations" alt="" coords="817,1772,1060,1860">
-<area shape="rect" id="node31" href="project_user.html" target="_top" title="project_user" alt="" coords="843,1608,1034,1755">
-<area shape="rect" id="node32" href="project_volume.html" target="_top" title="project_volume" alt="" coords="831,1503,1046,1591">
-<area shape="rect" id="node33" href="reports.html" target="_top" title="reports" alt="" coords="480,775,647,980">
-<area shape="rect" id="node34" href="storage_request_files.html" target="_top" title="storage_request_files" alt="" coords="806,415,1071,503">
-<area shape="rect" id="node35" href="storage_requests.html" target="_top" title="storage_requests" alt="" coords="447,581,679,757">
-<area shape="rect" id="node36" href="user_disks.html" target="_top" title="user_disks" alt="" coords="475,1033,651,1239">
-<area shape="rect" id="node37" href="video_annotation_label_feature_vectors.html" target="_top" title="video_annotation_label_feature_vectors" alt="" coords="2042,2211,2457,2299">
-<area shape="rect" id="node38" href="video_annotations.html" target="_top" title="video_annotations" alt="" coords="1253,2265,1493,2353">
-<area shape="rect" id="node39" href="video_annotation_labels.html" target="_top" title="video_annotation_labels" alt="" coords="1676,2301,1963,2536">
-<area shape="rect" id="node40" href="videos.html" target="_top" title="videos" alt="" coords="867,2265,1011,2353">
-<area shape="rect" id="node41" href="video_labels.html" target="_top" title="video_labels" alt="" coords="1278,2407,1469,2612">
+<area shape="rect" id="node1" href="annotation_assistance_requests.html" target="_top" title="annotation_assistance_requests" alt="" coords="1708,196,2080,437">
+<area shape="rect" id="node2" href="image_annotations.html" target="_top" title="image_annotations" alt="" coords="1297,798,1551,892">
+<area shape="rect" id="node3" href="users.html" target="_top" title="users" alt="" coords="5,1245,353,1700">
+<area shape="rect" id="node16" href="images.html" target="_top" title="images" alt="" coords="892,798,1040,892">
+<area shape="rect" id="node4" href="annotation_session_user.html" target="_top" title="annotation_session_user" alt="" coords="1272,1139,1577,1265">
+<area shape="rect" id="node5" href="annotation_sessions.html" target="_top" title="annotation_sessions" alt="" coords="833,1064,1099,1158">
+<area shape="rect" id="node6" href="volumes.html" target="_top" title="volumes" alt="" coords="493,1362,651,1456">
+<area shape="rect" id="node7" href="api_tokens.html" target="_top" title="api_tokens" alt="" coords="482,2075,662,2228">
+<area shape="rect" id="node8" href="color_sort_sequences.html" target="_top" title="color_sort_sequences" alt="" coords="828,1211,1104,1305">
+<area shape="rect" id="node9" href="federated_search_model_user.html" target="_top" title="federated_search_model_user" alt="" coords="397,5,747,132">
+<area shape="rect" id="node10" href="federated_search_models.html" target="_top" title="federated_search_models" alt="" coords="23,7,336,101">
+<area shape="rect" id="node11" href="helmholtz_ids.html" target="_top" title="helmholtz_ids" alt="" coords="469,2246,675,2398">
+<area shape="rect" id="node12" href="image_annotation_label_feature_vectors.html" target="_top" title="image_annotation_label_feature_vectors" alt="" coords="2124,1511,2570,1605">
+<area shape="rect" id="node13" href="image_annotation_labels.html" target="_top" title="image_annotation_labels" alt="" coords="1741,1287,2047,1528">
+<area shape="rect" id="node14" href="labels.html" target="_top" title="labels" alt="" coords="897,1995,1034,2089">
+<area shape="rect" id="node15" href="label_trees.html" target="_top" title="label_trees" alt="" coords="481,1928,663,2022">
+<area shape="rect" id="node17" href="image_labels.html" target="_top" title="image_labels" alt="" coords="1324,910,1524,1121">
+<area shape="rect" id="node18" href="label_tree_authorized_project.html" target="_top" title="label_tree_authorized_project" alt="" coords="791,1771,1140,1865">
+<area shape="rect" id="node19" href="projects.html" target="_top" title="projects" alt="" coords="494,1547,650,1641">
+<area shape="rect" id="node20" href="label_tree_project.html" target="_top" title="label_tree_project" alt="" coords="844,1883,1088,1977">
+<area shape="rect" id="node21" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="856,2290,1076,2442">
+<area shape="rect" id="node22" href="lslogin_ids.html" target="_top" title="lslogin_ids" alt="" coords="484,186,661,338">
+<area shape="rect" id="node23" href="maia_annotation_candidate_featu_1f8f822e.html" target="_top" title="maia_annotation_candidate_feature_vectors" alt="" coords="1184,427,1664,521">
+<area shape="rect" id="node24" href="maia_jobs.html" target="_top" title="maia_jobs" alt="" coords="880,542,1052,636">
+<area shape="rect" id="node25" href="maia_annotation_candidates.html" target="_top" title="maia_annotation_candidates" alt="" coords="1724,760,2064,854">
+<area shape="rect" id="node26" href="maia_training_proposal_feature_vectors.html" target="_top" title="maia_training_proposal_feature_vectors" alt="" coords="1203,539,1645,633">
+<area shape="rect" id="node27" href="maia_training_proposals.html" target="_top" title="maia_training_proposals" alt="" coords="1273,651,1575,745">
+<area shape="rect" id="node28" href="nfdi_login_ids.html" target="_top" title="nfdi_login_ids" alt="" coords="470,427,675,580">
+<area shape="rect" id="node29" href="pending_volumes.html" target="_top" title="pending_volumes" alt="" coords="846,1435,1086,1529">
+<area shape="rect" id="node30" href="project_invitations.html" target="_top" title="project_invitations" alt="" coords="840,1659,1092,1753">
+<area shape="rect" id="node31" href="project_user.html" target="_top" title="project_user" alt="" coords="869,1547,1063,1641">
+<area shape="rect" id="node32" href="project_volume.html" target="_top" title="project_volume" alt="" coords="855,1323,1076,1417">
+<area shape="rect" id="node33" href="reports.html" target="_top" title="reports" alt="" coords="489,798,656,1009">
+<area shape="rect" id="node34" href="storage_request_files.html" target="_top" title="storage_request_files" alt="" coords="828,430,1104,524">
+<area shape="rect" id="node35" href="storage_requests.html" target="_top" title="storage_requests" alt="" coords="452,598,692,780">
+<area shape="rect" id="node36" href="user_disks.html" target="_top" title="user_disks" alt="" coords="484,1062,661,1273">
+<area shape="rect" id="node37" href="video_annotation_label_feature_vectors.html" target="_top" title="video_annotation_label_feature_vectors" alt="" coords="2127,2120,2567,2214">
+<area shape="rect" id="node38" href="video_annotations.html" target="_top" title="video_annotations" alt="" coords="1300,2178,1548,2272">
+<area shape="rect" id="node39" href="video_annotation_labels.html" target="_top" title="video_annotation_labels" alt="" coords="1743,2214,2044,2454">
+<area shape="rect" id="node40" href="videos.html" target="_top" title="videos" alt="" coords="895,2178,1037,2272">
+<area shape="rect" id="node41" href="video_labels.html" target="_top" title="video_labels" alt="" coords="1327,2324,1521,2536">
 </map>
                                         <a name='diagram'><img id="twodegreesDegreeImg" src="../diagrams/tables/users.2degrees.png" usemap="#twoDegreesRelationshipsDiagram" class="diagram" border="0" align="left"></a>
                                     </div>
@@ -592,7 +631,7 @@
                         <a href="https://github.com/schemaspy/schemaspy" title="GitHub for SchemaSpy"><i class="fa fa-github-square fa-2x"></i></a>
                         <a href="http://stackoverflow.com/questions/tagged/schemaspy" title="StackOverflow for SchemaSpy"><i class="fa fa-stack-overflow fa-2x"></i></a>
                     </div>
-                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.1.0</a></strong>
+                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.2.4</a></strong>
                 </div>
                 <!-- /.container -->
             </footer>

@@ -1,5 +1,5 @@
-date=2026-11-02 12:51:14+0000
-os=Linux 7.0.0-1017-azure
-schemaspy-version=6.1.0
-schemaspy-build=6.1.0.41 2019-09-17 21:52:57
-diagramImplementation=Graphviz dot 2.43
+date=2026-12-04 08:40:58+0000
+os=Linux 7.0.0-1020-azure
+schemaspy-version=6.2.4
+schemaspy-build=6.2.4.41 2023-07-21 11:15:12
+renderer=Graphviz dot 14.1.2 

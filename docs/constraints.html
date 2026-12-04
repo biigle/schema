@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>biigle Database</title>
+        <title>biigle.public</title>
         <!-- Tell the browser to be responsive to screen width -->
         <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
         <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
@@ -46,7 +46,7 @@
                 <nav class="navbar navbar-static-top">
                     <div class="container">
                         <div class="navbar-header">
-                            <a href="index.html" class="navbar-brand"><b>biigle</b> Database</a>
+                            <a href="index.html" class="navbar-brand"><b>biigle</b></a><span class="navbar-brand" style="padding-left: 0">.public</span>
                             <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"><i class="fa fa-bars"></i></button>
                         </div>
 
@@ -87,7 +87,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="fk_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="fk_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="50"
+                                    data-length-change="false">
                                 <thead align='left'>
                                     <tr>
                                         <th>Constraint Name</th>
@@ -296,24 +302,6 @@
                                         <td><span title='Cascade on delete:&#10;Deletion of parent deletes child'>Cascade on delete</span></td>
                                     </tr>
                                     <tr>
-                                        <td>images_transect_id_foreign</td>
-                                        <td>
-                                            <table border='0' cellspacing='0' cellpadding='0'>
-                                                <tr>
-                                                    <td><a href='tables/images.html'>images</a><span>.volume_id</span></td>
-                                                </tr>
-                                            </table>
-                                        </td>
-                                        <td>
-                                            <table border='0' cellspacing='0' cellpadding='0'>
-                                                <tr>
-                                                    <td><a href='tables/volumes.html'>volumes</a><span>.id</span></td>
-                                                </tr>
-                                            </table>
-                                        </td>
-                                        <td><span title='Cascade on delete:&#10;Deletion of parent deletes child'>Cascade on delete</span></td>
-                                    </tr>
-                                    <tr>
                                         <td>image_labels_label_id_foreign</td>
                                         <td>
                                             <table border='0' cellspacing='0' cellpadding='0'>
@@ -366,6 +354,24 @@
                                             </table>
                                         </td>
                                         <td><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>Null on delete</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>images_transect_id_foreign</td>
+                                        <td>
+                                            <table border='0' cellspacing='0' cellpadding='0'>
+                                                <tr>
+                                                    <td><a href='tables/images.html'>images</a><span>.volume_id</span></td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td>
+                                            <table border='0' cellspacing='0' cellpadding='0'>
+                                                <tr>
+                                                    <td><a href='tables/volumes.html'>volumes</a><span>.id</span></td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td><span title='Cascade on delete:&#10;Deletion of parent deletes child'>Cascade on delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>maia_annotation_candidates_job_id_foreign</td>
@@ -530,24 +536,6 @@
                                         <td><span title='Cascade on delete:&#10;Deletion of parent deletes child'>Cascade on delete</span></td>
                                     </tr>
                                     <tr>
-                                        <td>maia_training_proposal_feature_vectors_job_id_foreign</td>
-                                        <td>
-                                            <table border='0' cellspacing='0' cellpadding='0'>
-                                                <tr>
-                                                    <td><a href='tables/maia_training_proposal_feature_vectors.html'>maia_training_proposal_feature_vectors</a><span>.job_id</span></td>
-                                                </tr>
-                                            </table>
-                                        </td>
-                                        <td>
-                                            <table border='0' cellspacing='0' cellpadding='0'>
-                                                <tr>
-                                                    <td><a href='tables/maia_jobs.html'>maia_jobs</a><span>.id</span></td>
-                                                </tr>
-                                            </table>
-                                        </td>
-                                        <td><span title='Cascade on delete:&#10;Deletion of parent deletes child'>Cascade on delete</span></td>
-                                    </tr>
-                                    <tr>
                                         <td>lslogin_ids_user_id_foreign</td>
                                         <td>
                                             <table border='0' cellspacing='0' cellpadding='0'>
@@ -560,6 +548,24 @@
                                             <table border='0' cellspacing='0' cellpadding='0'>
                                                 <tr>
                                                     <td><a href='tables/users.html'>users</a><span>.id</span></td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td><span title='Cascade on delete:&#10;Deletion of parent deletes child'>Cascade on delete</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>maia_training_proposal_feature_vectors_job_id_foreign</td>
+                                        <td>
+                                            <table border='0' cellspacing='0' cellpadding='0'>
+                                                <tr>
+                                                    <td><a href='tables/maia_training_proposal_feature_vectors.html'>maia_training_proposal_feature_vectors</a><span>.job_id</span></td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td>
+                                            <table border='0' cellspacing='0' cellpadding='0'>
+                                                <tr>
+                                                    <td><a href='tables/maia_jobs.html'>maia_jobs</a><span>.id</span></td>
                                                 </tr>
                                             </table>
                                         </td>
@@ -642,7 +648,7 @@
                                         <td>
                                             <table border='0' cellspacing='0' cellpadding='0'>
                                                 <tr>
-                                                    <td><a href='tables/maia_annotation_candidate_feature_vectors.html'>maia_annotation_candidate_feature_vectors</a><span>.job_id</span></td>
+                                                    <td><a href='tables/maia_annotation_candidate_featu_1f8f822e.html'>maia_annotation_candidate_feature_vectors</a><span>.job_id</span></td>
                                                 </tr>
                                             </table>
                                         </td>
@@ -1425,7 +1431,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="check_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="check_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead align='left'>
                                     <tr>
                                         <th>Table</th>
@@ -1437,77 +1449,77 @@
                                     <tr>
                                         <td><a href='tables/volumes.html'>volumes</a></td>
                                         <td>volumes_media_type_check</td>
-                                        <td>(((media_type &gt;= 1) AND (media_type &lt;= 2))) NOT VALID</td>
+                                        <td>(((media_type &gt;&#61; 1) AND (media_type &lt;&#61; 2))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/maia_annotation_candidates.html'>maia_annotation_candidates</a></td>
                                         <td>maia_annotation_candidates_shape_check</td>
-                                        <td>(((shape &gt;= 1) AND (shape &lt;= 7))) NOT VALID</td>
+                                        <td>(((shape &gt;&#61; 1) AND (shape &lt;&#61; 7))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/reports.html'>reports</a></td>
                                         <td>reports_type_check</td>
-                                        <td>(((type &gt;= 1) AND (type &lt;= 16))) NOT VALID</td>
+                                        <td>(((type &gt;&#61; 1) AND (type &lt;&#61; 16))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/pending_volumes.html'>pending_volumes</a></td>
                                         <td>pending_volumes_media_type_check</td>
-                                        <td>(((media_type &gt;= 1) AND (media_type &lt;= 2))) NOT VALID</td>
+                                        <td>(((media_type &gt;&#61; 1) AND (media_type &lt;&#61; 2))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/label_tree_user.html'>label_tree_user</a></td>
                                         <td>label_tree_user_role_check</td>
-                                        <td>(((role &gt;= 1) AND (role &lt;= 4))) NOT VALID</td>
+                                        <td>(((role &gt;&#61; 1) AND (role &lt;&#61; 4))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/project_user.html'>project_user</a></td>
                                         <td>project_user_project_role_check</td>
-                                        <td>(((project_role &gt;= 1) AND (project_role &lt;= 4))) NOT VALID</td>
+                                        <td>(((project_role &gt;&#61; 1) AND (project_role &lt;&#61; 4))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/video_annotations.html'>video_annotations</a></td>
                                         <td>video_annotations_shape_check</td>
-                                        <td>(((shape &gt;= 1) AND (shape &lt;= 7))) NOT VALID</td>
+                                        <td>(((shape &gt;&#61; 1) AND (shape &lt;&#61; 7))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/maia_jobs.html'>maia_jobs</a></td>
                                         <td>maia_jobs_state_check</td>
-                                        <td>(((state &gt;= 1) AND (state &lt;= 6))) NOT VALID</td>
+                                        <td>(((state &gt;&#61; 1) AND (state &lt;&#61; 6))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/users.html'>users</a></td>
                                         <td>users_role_check</td>
-                                        <td>(((role &gt;= 1) AND (role &lt;= 4))) NOT VALID</td>
+                                        <td>(((role &gt;&#61; 1) AND (role &lt;&#61; 4))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/project_invitations.html'>project_invitations</a></td>
                                         <td>check_max_uses</td>
-                                        <td>(((max_uses IS NULL) OR (current_uses &lt;= max_uses)))</td>
+                                        <td>(((max_uses IS NULL) OR (current_uses &lt;&#61; max_uses)))</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/project_invitations.html'>project_invitations</a></td>
                                         <td>project_invitations_role_check</td>
-                                        <td>(((role &gt;= 1) AND (role &lt;= 4))) NOT VALID</td>
+                                        <td>(((role &gt;&#61; 1) AND (role &lt;&#61; 4))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/image_annotations.html'>image_annotations</a></td>
                                         <td>image_annotations_shape_check</td>
-                                        <td>(((shape &gt;= 1) AND (shape &lt;= 7))) NOT VALID</td>
+                                        <td>(((shape &gt;&#61; 1) AND (shape &lt;&#61; 7))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/label_trees.html'>label_trees</a></td>
                                         <td>label_trees_visibility_check</td>
-                                        <td>(((visibility &gt;= 1) AND (visibility &lt;= 2))) NOT VALID</td>
+                                        <td>(((visibility &gt;&#61; 1) AND (visibility &lt;&#61; 2))) NOT VALID</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/federated_search_models.html'>federated_search_models</a></td>
                                         <td>federated_search_models_type_check</td>
-                                        <td>(((type)::text = ANY ((ARRAY[&#39;Biigle\LabelTree&#39;::character varying, &#39;Biigle\Project&#39;::character varying, &#39;Biigle\Volume&#39;::character varying])::text[])))</td>
+                                        <td>(((type)::text &#61; ANY ((ARRAY[&#39;Biigle\LabelTree&#39;::character varying, &#39;Biigle\Project&#39;::character varying, &#39;Biigle\Volume&#39;::character varying])::text[])))</td>
                                     </tr>
                                     <tr>
                                         <td><a href='tables/maia_training_proposals.html'>maia_training_proposals</a></td>
                                         <td>maia_training_proposals_shape_check</td>
-                                        <td>(((shape &gt;= 1) AND (shape &lt;= 7))) NOT VALID</td>
+                                        <td>(((shape &gt;&#61; 1) AND (shape &lt;&#61; 7))) NOT VALID</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -1527,7 +1539,7 @@
                         <a href="https://github.com/schemaspy/schemaspy" title="GitHub for SchemaSpy"><i class="fa fa-github-square fa-2x"></i></a>
                         <a href="http://stackoverflow.com/questions/tagged/schemaspy" title="StackOverflow for SchemaSpy"><i class="fa fa-stack-overflow fa-2x"></i></a>
                     </div>
-                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.1.0</a></strong>
+                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.2.4</a></strong>
                 </div>
                 <!-- /.container -->
             </footer>

@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>video_labels - biigle Database</title>
+        <title>video_labels - biigle.public</title>
         <!-- Tell the browser to be responsive to screen width -->
         <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
         <link rel="icon" type="image/png" sizes="16x16" href="../favicon.png">
@@ -46,7 +46,7 @@
                 <nav class="navbar navbar-static-top">
                     <div class="container">
                         <div class="navbar-header">
-                            <a href="../index.html" class="navbar-brand"><b>biigle</b> Database</a>
+                            <a href="../index.html" class="navbar-brand"><b>biigle</b></a><span class="navbar-brand" style="padding-left: 0">.public</span>
                             <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"><i class="fa fa-bars"></i></button>
                         </div>
 
@@ -87,7 +87,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="standard_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="standard_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead align='left'>
                                 <tr>
                                     <th>Column</th>
@@ -134,7 +140,8 @@
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
                                                 <td title="video_labels.video_id references videos.id via video_labels_video_id_foreign"><a href='videos.html'>videos</a><span class='relatedKey'>.id</span></td>
-                                                <td class="constraint detail">video_labels_video_id_foreign<span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
+                                                <td class="constraint detail">video_labels_video_id_foreign</td>
+                                                <td class="constraint detail"><span title='Cascade on delete:&#10;Deletion of parent deletes child'>C</span></td>
                                             </tr>
                                         </table>
                                     </td>
@@ -155,7 +162,8 @@
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
                                                 <td title="video_labels.label_id references labels.id via video_labels_label_id_foreign"><a href='labels.html'>labels</a><span class='relatedKey'>.id</span></td>
-                                                <td class="constraint detail">video_labels_label_id_foreign<span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
+                                                <td class="constraint detail">video_labels_label_id_foreign</td>
+                                                <td class="constraint detail"><span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
                                             </tr>
                                         </table>
                                     </td>
@@ -176,7 +184,8 @@
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
                                                 <td title="video_labels.user_id references users.id via video_labels_user_id_foreign"><a href='users.html'>users</a><span class='relatedKey'>.id</span></td>
-                                                <td class="constraint detail">video_labels_user_id_foreign<span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
+                                                <td class="constraint detail">video_labels_user_id_foreign</td>
+                                                <td class="constraint detail"><span title='Null on delete:&#10;Foreign key to parent set to NULL when parent deleted'>N</span></td>
                                             </tr>
                                         </table>
                                     </td>
@@ -230,7 +239,13 @@
                             </div>
                         </div>
                         <div class="box-body">
-                            <table id="indexes_table" class="table table-bordered table-striped dataTable" role="grid">
+                            <table
+                                    id="indexes_table"
+                                    class="table table-bordered table-striped dataTable"
+                                    role="grid"
+                                    data-paging="true"
+                                    data-page-length="10"
+                                    data-length-change="false">
                                 <thead>
                                 <tr>
                                     <th>Constraint Name</th>
@@ -275,44 +290,44 @@
                                 <div class="tab-content no-padding">
                                     <div class="chart tab-pane active" id="oneDegreeImg-chart" style="position: relative; overflow-x:auto;">
                                         <map id="oneDegreeRelationshipsDiagram" name="oneDegreeRelationshipsDiagram">
-<area shape="rect" id="node1" href="video_labels.html" target="_top" title="video_labels" alt="" coords="251,167,533,412">
-<area shape="rect" id="node2" href="labels.html" target="_top" title="labels" alt="" coords="13,228,199,492">
-<area shape="rect" id="node3" href="users.html" target="_top" title="users" alt="" coords="5,509,207,685">
-<area shape="rect" id="node4" href="videos.html" target="_top" title="videos" alt="" coords="34,5,178,211">
+<area shape="rect" id="node1" href="video_labels.html" target="_top" title="video_labels" alt="" coords="251,174,535,424">
+<area shape="rect" id="node2" href="labels.html" target="_top" title="labels" alt="" coords="13,235,199,505">
+<area shape="rect" id="node3" href="users.html" target="_top" title="users" alt="" coords="5,523,207,705">
+<area shape="rect" id="node4" href="videos.html" target="_top" title="videos" alt="" coords="35,5,177,217">
 </map>
                                         <a name='diagram'><img id="oneDegreeImg" src="../diagrams/tables/video_labels.1degree.png" usemap="#oneDegreeRelationshipsDiagram" class="diagram" border="0" align="left"></a>
                                     </div>
                                     <div class="chart tab-pane " id="twodegreesDegreeImg-chart" style="position: relative; overflow-x:auto;">
                                         <map id="twoDegreesRelationshipsDiagram" name="twoDegreesRelationshipsDiagram">
-<area shape="rect" id="node1" href="annotation_assistance_requests.html" target="_top" title="annotation_assistance_requests" alt="" coords="251,216,604,304">
-<area shape="rect" id="node2" href="users.html" target="_top" title="users" alt="" coords="5,985,207,1161">
-<area shape="rect" id="node3" href="annotation_session_user.html" target="_top" title="annotation_session_user" alt="" coords="282,321,573,409">
-<area shape="rect" id="node4" href="api_tokens.html" target="_top" title="api_tokens" alt="" coords="339,427,516,515">
-<area shape="rect" id="node5" href="federated_search_model_user.html" target="_top" title="federated_search_model_user" alt="" coords="261,532,593,620">
-<area shape="rect" id="node6" href="helmholtz_ids.html" target="_top" title="helmholtz_ids" alt="" coords="326,637,529,725">
-<area shape="rect" id="node7" href="image_annotation_label_feature_vectors.html" target="_top" title="image_annotation_label_feature_vectors" alt="" coords="1289,639,1708,727">
-<area shape="rect" id="node8" href="image_annotation_labels.html" target="_top" title="image_annotation_labels" alt="" coords="938,571,1230,659">
-<area shape="rect" id="node9" href="labels.html" target="_top" title="labels" alt="" coords="671,639,856,903">
-<area shape="rect" id="node10" href="label_trees.html" target="_top" title="label_trees" alt="" coords="337,779,517,867">
-<area shape="rect" id="node13" href="label_sources.html" target="_top" title="label_sources" alt="" coords="327,884,528,972">
-<area shape="rect" id="node11" href="image_labels.html" target="_top" title="image_labels" alt="" coords="986,851,1182,939">
-<area shape="rect" id="node12" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="656,920,871,1008">
-<area shape="rect" id="node14" href="lslogin_ids.html" target="_top" title="lslogin_ids" alt="" coords="340,1655,515,1743">
-<area shape="rect" id="node15" href="maia_annotation_candidates.html" target="_top" title="maia_annotation_candidates" alt="" coords="923,993,1245,1081">
-<area shape="rect" id="node16" href="maia_jobs.html" target="_top" title="maia_jobs" alt="" coords="678,1061,849,1149">
-<area shape="rect" id="node17" href="volumes.html" target="_top" title="volumes" alt="" coords="348,1223,507,1311">
-<area shape="rect" id="node18" href="nfdi_login_ids.html" target="_top" title="nfdi_login_ids" alt="" coords="328,1760,527,1848">
-<area shape="rect" id="node19" href="pending_volumes.html" target="_top" title="pending_volumes" alt="" coords="648,1425,879,1513">
-<area shape="rect" id="node20" href="projects.html" target="_top" title="projects" alt="" coords="349,1425,506,1513">
-<area shape="rect" id="node21" href="project_user.html" target="_top" title="project_user" alt="" coords="668,1531,859,1619">
-<area shape="rect" id="node22" href="reports.html" target="_top" title="reports" alt="" coords="352,1865,503,1953">
-<area shape="rect" id="node23" href="storage_requests.html" target="_top" title="storage_requests" alt="" coords="311,5,543,93">
-<area shape="rect" id="node24" href="user_disks.html" target="_top" title="user_disks" alt="" coords="339,111,515,199">
-<area shape="rect" id="node25" href="video_annotation_label_feature_vectors.html" target="_top" title="video_annotation_label_feature_vectors" alt="" coords="1752,824,2167,912">
-<area shape="rect" id="node26" href="video_annotations.html" target="_top" title="video_annotations" alt="" coords="964,1433,1204,1521">
-<area shape="rect" id="node27" href="video_annotation_labels.html" target="_top" title="video_annotation_labels" alt="" coords="1355,932,1642,1020">
-<area shape="rect" id="node28" href="videos.html" target="_top" title="videos" alt="" coords="691,1203,835,1408">
-<area shape="rect" id="node29" href="video_labels.html" target="_top" title="video_labels" alt="" coords="943,1171,1225,1416">
+<area shape="rect" id="node1" href="annotation_assistance_requests.html" target="_top" title="annotation_assistance_requests" alt="" coords="251,229,622,323">
+<area shape="rect" id="node2" href="users.html" target="_top" title="users" alt="" coords="5,1040,207,1222">
+<area shape="rect" id="node3" href="annotation_session_user.html" target="_top" title="annotation_session_user" alt="" coords="284,341,589,435">
+<area shape="rect" id="node4" href="api_tokens.html" target="_top" title="api_tokens" alt="" coords="347,453,526,547">
+<area shape="rect" id="node5" href="federated_search_model_user.html" target="_top" title="federated_search_model_user" alt="" coords="261,565,612,659">
+<area shape="rect" id="node6" href="helmholtz_ids.html" target="_top" title="helmholtz_ids" alt="" coords="333,677,540,771">
+<area shape="rect" id="node7" href="image_annotation_label_feature_vectors.html" target="_top" title="image_annotation_label_feature_vectors" alt="" coords="1334,685,1780,779">
+<area shape="rect" id="node8" href="image_annotation_labels.html" target="_top" title="image_annotation_labels" alt="" coords="967,615,1273,709">
+<area shape="rect" id="node9" href="labels.html" target="_top" title="labels" alt="" coords="694,684,879,954">
+<area shape="rect" id="node10" href="label_trees.html" target="_top" title="label_trees" alt="" coords="345,824,528,918">
+<area shape="rect" id="node13" href="label_sources.html" target="_top" title="label_sources" alt="" coords="334,936,539,1030">
+<area shape="rect" id="node11" href="image_labels.html" target="_top" title="image_labels" alt="" coords="1020,900,1220,994">
+<area shape="rect" id="node12" href="label_tree_user.html" target="_top" title="label_tree_user" alt="" coords="676,972,896,1066">
+<area shape="rect" id="node14" href="lslogin_ids.html" target="_top" title="lslogin_ids" alt="" coords="348,1733,525,1827">
+<area shape="rect" id="node15" href="maia_annotation_candidates.html" target="_top" title="maia_annotation_candidates" alt="" coords="950,1048,1290,1142">
+<area shape="rect" id="node16" href="maia_jobs.html" target="_top" title="maia_jobs" alt="" coords="700,1119,872,1213">
+<area shape="rect" id="node17" href="volumes.html" target="_top" title="volumes" alt="" coords="357,1285,516,1379">
+<area shape="rect" id="node18" href="nfdi_login_ids.html" target="_top" title="nfdi_login_ids" alt="" coords="334,1845,539,1939">
+<area shape="rect" id="node19" href="pending_volumes.html" target="_top" title="pending_volumes" alt="" coords="666,1495,906,1589">
+<area shape="rect" id="node20" href="projects.html" target="_top" title="projects" alt="" coords="359,1495,514,1589">
+<area shape="rect" id="node21" href="project_user.html" target="_top" title="project_user" alt="" coords="689,1607,883,1701">
+<area shape="rect" id="node22" href="reports.html" target="_top" title="reports" alt="" coords="362,1957,511,2051">
+<area shape="rect" id="node23" href="storage_requests.html" target="_top" title="storage_requests" alt="" coords="317,5,556,99">
+<area shape="rect" id="node24" href="user_disks.html" target="_top" title="user_disks" alt="" coords="348,117,525,211">
+<area shape="rect" id="node25" href="video_annotation_label_feature_vectors.html" target="_top" title="video_annotation_label_feature_vectors" alt="" coords="1824,861,2264,955">
+<area shape="rect" id="node26" href="video_annotations.html" target="_top" title="video_annotations" alt="" coords="996,1501,1244,1595">
+<area shape="rect" id="node27" href="video_annotation_labels.html" target="_top" title="video_annotation_labels" alt="" coords="1406,1059,1707,1153">
+<area shape="rect" id="node28" href="videos.html" target="_top" title="videos" alt="" coords="715,1265,857,1477">
+<area shape="rect" id="node29" href="video_labels.html" target="_top" title="video_labels" alt="" coords="978,1234,1262,1484">
 </map>
                                         <a name='diagram'><img id="twodegreesDegreeImg" src="../diagrams/tables/video_labels.2degrees.png" usemap="#twoDegreesRelationshipsDiagram" class="diagram" border="0" align="left"></a>
                                     </div>
@@ -334,7 +349,7 @@
                         <a href="https://github.com/schemaspy/schemaspy" title="GitHub for SchemaSpy"><i class="fa fa-github-square fa-2x"></i></a>
                         <a href="http://stackoverflow.com/questions/tagged/schemaspy" title="StackOverflow for SchemaSpy"><i class="fa fa-stack-overflow fa-2x"></i></a>
                     </div>
-                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.1.0</a></strong>
+                    <strong>Generated by <a href="http://schemaspy.org/" class="logo-text"><i class="fa fa-database"></i> SchemaSpy 6.2.4</a></strong>
                 </div>
                 <!-- /.container -->
             </footer>
