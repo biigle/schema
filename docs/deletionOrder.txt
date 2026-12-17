@@ -29,6 +29,7 @@ label_tree_project
 label_tree_authorized_project
 federated_search_model_user
 annotation_session_user
+annotation_guideline_label
 user_disks
 storage_request_files
 reports
@@ -45,8 +46,8 @@ image_annotation_labels
 storage_requests
 federated_search_models
 annotation_sessions
+annotation_guidelines
 maia_jobs
-projects
 video_annotations
 image_annotations
 labels
@@ -55,6 +56,7 @@ label_tree_versions
 videos
 images
 volumes
+projects
 label_sources
 federated_search_instances
 users

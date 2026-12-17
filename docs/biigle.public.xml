@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><database name="biigle" schema="public" type="PostgreSQL - 14.4">
    <sequences>
       <sequence increment="1" name="annotation_assistance_requests_id_seq" startValue="1"/>
+      <sequence increment="1" name="annotation_guideline_label_id_seq" startValue="1"/>
+      <sequence increment="1" name="annotation_guidelines_id_seq" startValue="1"/>
       <sequence increment="1" name="annotation_labels_id_seq" startValue="1"/>
       <sequence increment="1" name="annotation_sessions_id_seq" startValue="1"/>
       <sequence increment="1" name="annotations_id_seq" startValue="1"/>
@@ -67,6 +69,54 @@
          </index>
          <index name="annotation_assistance_requests_token_unique" unique="true">
             <column ascending="true" name="token"/>
+         </index>
+      </table>
+      <table name="annotation_guideline_label" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('annotation_guideline_label_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="annotation_guideline_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="annotation_guideline_label_annotation_guideline_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="annotation_guidelines"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="label_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="annotation_guideline_label_label_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="labels"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="shape" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="false" digits="0" id="6" name="use_aligned_rectangle" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="description" nullable="true" remarks="" size="256" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="reference_image_path" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="annotation_guideline_label_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="annotation_guideline_label_annotation_guideline_id_label_id_uni" unique="true">
+            <column ascending="true" name="annotation_guideline_id"/>
+            <column ascending="true" name="label_id"/>
+         </index>
+         <index name="annotation_guideline_label_label_id_index" unique="false">
+            <column ascending="true" name="label_id"/>
+         </index>
+         <checkConstraint constraint="(((shape &gt;= 1) AND (shape &lt;= 7))) NOT VALID" name="annotation_guideline_label_shape_check"/>
+      </table>
+      <table name="annotation_guidelines" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('annotation_guidelines_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="annotation_guideline_id" foreignKey="annotation_guideline_label_annotation_guideline_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="annotation_guideline_label"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="created_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="updated_at" nullable="true" remarks="" size="22" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="project_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="annotation_guidelines_project_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="projects"/>
+         </column>
+         <column autoUpdated="false" defaultValue="false" digits="0" id="4" name="enforced" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="true" digits="0" id="5" name="allow_aligned_rectangle" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="description" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="only_shapes" nullable="true" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="annotation_guidelines_pkey" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="annotation_guidelines_project_id_unique" unique="true">
+            <column ascending="true" name="project_id"/>
          </index>
       </table>
       <table name="annotation_session_user" remarks="" schema="public" type="TABLE">
@@ -588,6 +638,7 @@
       </table>
       <table name="labels" remarks="" schema="public" type="TABLE">
          <column autoUpdated="true" defaultValue="nextval('labels_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="10" type="serial" typeCode="4">
+            <child column="label_id" foreignKey="annotation_guideline_label_label_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="annotation_guideline_label"/>
             <child column="label_id" foreignKey="image_annotation_label_feature_vectors_label_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="image_annotation_label_feature_vectors"/>
             <child column="label_id" foreignKey="annotation_labels_label_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="image_annotation_labels"/>
             <child column="label_id" foreignKey="image_labels_label_id_foreign" implied="false" onDeleteCascade="false" schema="public" table="image_labels"/>
@@ -911,6 +962,7 @@
       </table>
       <table name="projects" remarks="" schema="public" type="TABLE">
          <column autoUpdated="true" defaultValue="nextval('projects_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="10" type="serial" typeCode="4">
+            <child column="project_id" foreignKey="annotation_guidelines_project_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="annotation_guidelines"/>
             <child column="project_id" foreignKey="label_tree_authorized_project_project_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="label_tree_authorized_project"/>
             <child column="project_id" foreignKey="label_tree_project_project_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="label_tree_project"/>
             <child column="project_id" foreignKey="pending_volumes_project_id_foreign" implied="false" onDeleteCascade="true" schema="public" table="pending_volumes"/>
